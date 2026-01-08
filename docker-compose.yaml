@@ -1,0 +1,15 @@
+services:
+  onlyoffice-documentserver:
+    image: thomisus/onlyoffice-documentserver-unlimited:9.1.0
+    restart: always
+    environment:
+      - JWT_ENABLED=true
+      - JWT_HEADER=AuthorizationJwt
+      
+    volumes:
+      - ./onlyoffice/logs:/var/log/onlyoffice
+      - ./onlyoffice/data:/var/www/onlyoffice/Data
+      - ./onlyoffice/lib:/var/lib/onlyoffice
+      - ./onlyoffice/rabbitmq:/var/lib/rabbitmq
+      - ./onlyoffice/redis:/var/lib/redis
+      - ./onlyoffice/db:/var/lib/postgresql
