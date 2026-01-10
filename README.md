@@ -1,5 +1,13 @@
 # 📄 OnlyOffice Document Server для Coolify
 
+> ⚠️ **ВАЖНО ДЛЯ PRODUCTION (БОЕВОГО РЕЖИМА)**
+>
+> Для использования в реальных проектах **настоятельно рекомендуется клонировать (сделать Fork)** этого репозитория в свой личный аккаунт GitHub.
+>
+> При настройке проекта в Coolify (Часть 3) указывайте ссылку именно на **ВАШУ копию** репозитория (например, `https://github.com/ВАШ_НИКНЕЙМ/onlyoffice-coolify`). Это гарантирует вам полный контроль над версиями и защитит от неожиданных изменений в оригинальном источнике.
+
+---
+
 Этот репозиторий содержит инструменты для быстрой и безопасной настройки сервера и развертывания **OnlyOffice Document Server** (версия без ограничений подключений) под управлением **Coolify**.
 
 ---
@@ -14,7 +22,7 @@
     
 2.  **Запуск команды:** Скопируйте и вставьте следующую команду в терминал, затем нажмите Enter:
     ```bash
-    bash <(curl -sSL https://raw.githubusercontent.com/FluentBusiness/onlyoffice-coolify/refs/heads/master/setup.sh)
+    bash <(curl -sSL [https://raw.githubusercontent.com/FluentBusiness/onlyoffice-coolify/refs/heads/master/setup.sh](https://raw.githubusercontent.com/FluentBusiness/onlyoffice-coolify/refs/heads/master/setup.sh))
     ```
 
 3.  **Подтверждение:** Скрипт спросит: `Начать настройку? (y/n)`. Введите `y` и нажмите Enter.
@@ -55,7 +63,8 @@ OnlyOffice работает нестабильно через стандартн
 ### 1. Создание ресурса
 1.  Перейдите в ваш проект (**Project** -> Environment).
 2.  Нажмите **New** -> **Docker Compose**.
-3.  Выберите источник (например, **GitHub Repository**) и укажите ссылку на этот репозиторий. Coolify автоматически подтянет файл `docker-compose.yaml`.
+3.  Выберите источник (например, **GitHub Repository**).
+4.  **Важно:** Укажите ссылку на **ВАШ (Fork)** репозиторий, чтобы иметь контроль над версией конфигурации. Coolify автоматически подтянет файл `docker-compose.yaml`.
 
 ### 2. Настройка переменных окружения (ВАЖНО!) ⚠️
 Чтобы OnlyOffice принял ваш секретный ключ, нужно правильно настроить переменные.
