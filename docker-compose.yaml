@@ -5,6 +5,7 @@ services:
     environment:
       - JWT_ENABLED=true
       - JWT_HEADER=AuthorizationJwt
+      - JWT_SECRET=${JWT_SECRET}
       
     volumes:
       - ./onlyoffice/logs:/var/log/onlyoffice
