@@ -66,18 +66,20 @@ bash <(curl -sSL https://raw.githubusercontent.com/FluentBusiness/onlyoffice-coo
 
 ```yaml
 services:
-  onlyoffice:
+  onlyoffice-documentserver:
     image: thomisus/onlyoffice-documentserver-unlimited:9.1.0
     restart: always
     environment:
       - JWT_ENABLED=true
       - JWT_HEADER=AuthorizationJwt
-
+      
     volumes:
-      - onlyoffice_data:/var/www/onlyoffice/Data
-      - onlyoffice_log:/var/log/onlyoffice
-      - onlyoffice_lib:/var/lib/onlyoffice
-      - onlyoffice_db:/var/lib/postgresql
+      - ./onlyoffice/logs:/var/log/onlyoffice
+      - ./onlyoffice/data:/var/www/onlyoffice/Data
+      - ./onlyoffice/lib:/var/lib/onlyoffice
+      - ./onlyoffice/rabbitmq:/var/lib/rabbitmq
+      - ./onlyoffice/redis:/var/lib/redis
+      - ./onlyoffice/db:/var/lib/postgresql
 
 ```
 
